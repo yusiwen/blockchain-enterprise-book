@@ -44,7 +44,7 @@ jobs:
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
-      # verify.sh is the repository's only gate: the gate's own 14-case
+      # verify.sh is the repository's only gate: the gate's own 20-case
       # self-test, the quality gate (citations resolve both ways, 27 pinned
       # numbers, punctuation, filler words, table widths, links, chapter
       # structure), the derived counts, all 8 labs by exit code, then

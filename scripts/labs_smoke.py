@@ -50,7 +50,7 @@ def declared() -> dict[int, tuple[str, str]]:
 def find_program(num: int) -> Path | None:
     """A Lab's directory is named after its CHAPTER, its file after the LAB.
 
-    lab 4 lives in labs/12-life-of-a-voucher/lab4_voucher_flow.py — the directory carries the
+    lab 4 lives in labs/18-life-of-a-voucher/lab4_voucher_flow.py — the directory carries the
     chapter number because that is how a reader navigates, and the file carries the lab number
     because that is how the book promises it. Globbing `{num}-*/` here matched nothing and
     reported every written Lab as PENDING, which is the failure this runner exists to prevent.

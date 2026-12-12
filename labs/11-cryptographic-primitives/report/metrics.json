@@ -1,0 +1,16 @@
+{
+  "length_extension": {
+    "secret_len": 14,
+    "guesses_tried": 7,
+    "recovered_len": 14,
+    "forged_accepted": true,
+    "hmac_rejects_same_forgery": true
+  },
+  "commitment": {
+    "reuse_leaks_equality": true,
+    "short_salt_space": 256,
+    "short_salt_attempts": 91,
+    "short_salt_cracked": "400",
+    "long_salt_bits": 128
+  }
+}

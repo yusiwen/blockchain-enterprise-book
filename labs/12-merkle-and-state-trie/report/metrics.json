@@ -1,0 +1,90 @@
+{
+  "chain_vs_merkle": {
+    "n": 65536,
+    "leaves_ok": true,
+    "levels": 17,
+    "path_hashes": 16,
+    "merkle_bytes": 525,
+    "chain": {
+      "hashes": 65536,
+      "payload_bytes": 13107200,
+      "bytes": 15204352
+    },
+    "ratio": 28960.670476190477,
+    "root": "07b0ce06d92881cfa94013c0e015f080a631e1820df3ae0442eb2e4ae68171b9",
+    "tampered_rejected": true,
+    "wrong_index_rejected": true,
+    "short_path_rejected": true
+  },
+  "divergence": {
+    "n": 65536,
+    "bad_index": 40000,
+    "found": 40000,
+    "steps": 21,
+    "proof_ok": true,
+    "disclosed_leaves": 2,
+    "disclosed_hashes": 32,
+    "full_compare_leaves": 131072,
+    "roots": [
+      "0acfefc635b9c04de59118049008d6c591b1a2131ab9bed9b1c24bfba1826df1",
+      "5f134bdc818578857cf744f0a507ad72c48faaab9708c0797bb914b2fdcc80f3"
+    ],
+    "same_leaf_rejected": true
+  },
+  "state_trie": {
+    "keys": 5000,
+    "nodes_created": 23817,
+    "live_before": 6879,
+    "live_after": 6879,
+    "garbage": 16933,
+    "garbage_share": 71.1,
+    "avg_depth": 4.76,
+    "max_depth": 6,
+    "update_rewrites": 5,
+    "rewrite_share": 0.0727,
+    "snapshot_shared_nodes": 6884,
+    "snapshot_cost": 5,
+    "get_ok": true,
+    "get_missing": true,
+    "proof_ok": true,
+    "proof_steps": 5,
+    "absent_ok": true,
+    "absent_wrong": true,
+    "absent_for_present_rejected": true,
+    "absurd_value_rejected": true,
+    "doctored_rejected": true,
+    "snap1": "12b4f72b7b39ea84",
+    "snap2": "21ec2317254e25e8"
+  },
+  "duplicate_tail": {
+    "dup_three": "e9636069c740c9ff51625b01a0b040396d265a9b920cc6febdfa5ecc9f58ecce",
+    "dup_four": "e9636069c740c9ff51625b01a0b040396d265a9b920cc6febdfa5ecc9f58ecce",
+    "dup_collides": true,
+    "promote_collides": false
+  },
+  "domain": {
+    "naive_two_root": "8450e9a90d144185def662fffc477da5e0325d80be5de388ec20d9c58d6c72d0",
+    "naive_one_root": "8450e9a90d144185def662fffc477da5e0325d80be5de388ec20d9c58d6c72d0",
+    "naive_collides": true,
+    "tagged_collides": false
+  },
+  "lost_data": {
+    "n": 1024,
+    "root": "2724ac7d4ef6113febc762e3040d870d20e1397faaf22c9c14c5a4509ee7b6c6",
+    "rebuild_hashes": 2047,
+    "rebuild_ok": true,
+    "payload_note": "根不含原文，重算根必须拿到全部原文（或全部叶子哈希）"
+  },
+  "tamper": {
+    "n": 65536,
+    "changed_leaf": 40000,
+    "levels": 17,
+    "differing_nodes": 17,
+    "one_per_level": true,
+    "total_nodes": 131071,
+    "first_level_from_root": 16,
+    "leaf_level": 0,
+    "root_changed": true,
+    "sibling_intact": true
+  }
+}

@@ -3,8 +3,8 @@
 
 为什么需要这一步：mdBook 写出的 404.html 用相对路径引用 css/js（`css/variables-x.css`）。
 GitHub Pages 在每个缺失的深层路径上都回这一页，而浏览器是按**被请求的地址**解析相对
-路径的，不是按这一页实际存放的位置——于是 `/book/23-governance/nope.html` 会去找
-`/book/23-governance/css/variables-x.css`，404 页本身没有样式。
+路径的，不是按这一页实际存放的位置——于是 `/book/29-governance/nope.html` 会去找
+`/book/29-governance/css/variables-x.css`，404 页本身没有样式。
 
 `site-url` 改不了这件事：mdBook 0.5.4 的 404 模板不读它。
 
