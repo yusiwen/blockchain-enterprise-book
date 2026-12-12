@@ -148,4 +148,154 @@ articles = "第 2 条（适用范围）；重点排放单位排放报告责任�
 note = "用于第 25 章：把惩罚与信用惩戒挂钩之后，造假的期望收益才可能转负。罚则条文措辞未逐字核对，读者以原文为准。"
 recheck_by = "2027-05-01"
 
+# ---------------------------------------------------------------------------
+# 第 2 部分（技术基础，第 11–16 章）的文献。原则和前 18 条一样：每条都要被正文引用，
+# 引用的位置要具体到「这一句的哪个断言靠它」。标准与论文都会改版，所以每条都带
+# recheck_by；URL 于 2026-12-12 逐个 curl 过一次，唯一例外是 R26（ACM 对自动抓取返回
+# 403，DOI 本身是规范位置，浏览器可开）。
+
+[[ref]]
+id = "R19"
+kind = "paper"
+title = "NIST FIPS 180-4 · Secure Hash Standard（SHA-1/SHA-2 的块长、填充与迭代结构）"
+url = "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+note = "用于第 11 章要点 1：Merkle–Damgård 的 512 位块、补 1 与 64 位长度、输出即最后链值。原文第 5 节给了填充算法，长度扩展的可行性就是从这段推出来的。"
+recheck_by = "2028-01-01"
+
+[[ref]]
+id = "R20"
+kind = "paper"
+title = "NIST FIPS 202 · SHA-3 Standard（海绵结构：rate 1088 位、capacity 512 位）"
+url = "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf"
+note = "用于第 11 章要点 1：海绵结构为什么没有长度扩展这条缝。rate 与 capacity 的具体位数取自第 6 节的参数表。"
+recheck_by = "2028-01-01"
+
+[[ref]]
+id = "R21"
+kind = "paper"
+title = "RFC 2104 · HMAC: Keyed-Hashing for Message Authentication"
+url = "https://www.rfc-editor.org/rfc/rfc2104"
+note = "用于第 11 章要点 1：H(key ‖ msg) 为什么不是 MAC、HMAC 的两层结构如何让外层输入长度固定。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R22"
+kind = "paper"
+title = "国家密码管理局 · SM2 椭圆曲线公钥密码算法（公告与算法文本，配套 GM/T 0003 系列）"
+url = "https://www.oscca.gov.cn/sca/xxgk/2010-12/17/content_1002386.shtml"
+note = "用于第 11 章要点 3：SM2 的签名输入是 H(Z_A ‖ M)，Z_A 含用户标识 ID_A、曲线参数与公钥坐标，因此签名与身份绑定。这一条是「国密不是换个算法」的技术依据。"
+recheck_by = "2028-06-01"
+
+[[ref]]
+id = "R23"
+kind = "paper"
+title = "Pedersen · Non-Interactive and Information-Theoretic Secure Verifiable Secret Sharing（CRYPTO '91）"
+url = "https://link.springer.com/chapter/10.1007/3-540-46766-1_9"
+note = "用于第 11 章要点 5：Pedersen 承诺 c = vG + rH 的完美隐藏与计算绑定，以及加法同态。第 15 章的范围证明建立在同一个构造上。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R24"
+kind = "paper"
+title = "Merkle · A Digital Signature Based on a Conventional Encryption Function（CRYPTO '87，树认证）"
+url = "https://link.springer.com/chapter/10.1007/3-540-48184-2_32"
+note = "用于第 12 章要点 2：包含证明的路径长度是 log n，验证者只需要根与路径。第 4 章给的是性质，这一章给的是构造。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R25"
+kind = "paper"
+title = "RFC 6962 · Certificate Transparency（Merkle 审计路径与一致性证明）"
+url = "https://www.rfc-editor.org/rfc/rfc6962"
+note = "用于第 12 章要点 3：两份日志如何在不公开全量的前提下证明「你瞒了一条」。第 3.2 节给的一致性证明是本书「不一致证明」的原型。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R26"
+kind = "paper"
+title = "Morrison · PATRICIA — Practical Algorithm To Retrieve Information Coded in Alphanumeric（JACM 15(4), 1968）"
+url = "https://dl.acm.org/doi/10.1145/321479.321481"
+note = "用于第 12 章要点 4：状态 trie 的名字与结构来源。ACM 对命令行抓取返回 403，DOI 本身是规范位置。本书的 Lab 10 实现的是「Patricia 风格」的简化版，不是以太坊 MPT（编码不同、不实现删除）。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R27"
+kind = "paper"
+title = "Satoshi Nakamoto · Bitcoin: A Peer-to-Peer Electronic Cash System（2008）"
+url = "https://bitcoin.org/bitcoin.pdf"
+note = "用于第 13 章要点 6：追赶概率的连乘式（第 11 节）。「六个确认」不是一个常数，而是这个式子在同一对手算力下的一个取值。"
+recheck_by = "2028-01-01"
+
+[[ref]]
+id = "R28"
+kind = "paper"
+title = "Castro & Liskov · Practical Byzantine Fault Tolerance（OSDI '99，及其后续 JACM 版本）"
+url = "https://www.microsoft.com/en-us/research/publication/practical-byzantine-fault-tolerance/"
+note = "用于第 13 章要点 2、3：三阶段提交与视图切换的消息结构，n ≥ 3f + 1 的来由，以及切换时为什么要重放证书。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R29"
+kind = "paper"
+title = "Yin, Malkhi, Reiter, Gueta, Abraham · HotStuff: BFT Consensus in the Lens of Blockchain（2018/2019）"
+url = "https://arxiv.org/abs/1803.05069"
+note = "用于第 13 章要点 4：用聚合签名把每阶段降到 O(n)、视图切换线性化，以及 QC 链的两条安全规则。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R30"
+kind = "paper"
+title = "Buchman · Tendermint: Byzantine Fault Tolerance in the Age of Blockchains（2016）"
+url = "https://arxiv.org/abs/1807.04938"
+note = "用于第 13 章要点 4：propose/prevote/precommit 三轮与锁定规则，确定性终结的来源（该链接为其公开发表版本的 arXiv 记录）。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R31"
+kind = "paper"
+title = "Ongaro & Ousterhout · In Search of an Understandable Consensus Algorithm（Raft, USENIX ATC '14）"
+url = "https://raft.github.io/raft.pdf"
+note = "用于第 13 章要点 5：log matching 性质与多数派 quorum。Raft 只处理宕机类故障，这是它和 BFT 的分界线。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R32"
+kind = "paper"
+title = "EIP-2200 · Structured Definitions for Net Gas Metering（SSTORE 的 20,000 / 5,000 与退款规则）"
+url = "https://eips.ethereum.org/EIPS/eip-2200"
+note = "用于第 14 章要点 2：SSTORE 从零写非零是 20,000 gas 的出处。这是「计量即定价」那句判断的原始定义。"
+recheck_by = "2028-06-01"
+
+[[ref]]
+id = "R33"
+kind = "paper"
+title = "EIP-2929 · Gas cost increases for state access opcodes（冷/热访问与 COLD_SLOAD_COST）"
+url = "https://eips.ethereum.org/EIPS/eip-2929"
+note = "用于第 14 章要点 1、2：storage 与 memory、calldata 的价格差异来自状态访问定价，而不是「链上更贵」这种笼统说法。"
+recheck_by = "2028-06-01"
+
+[[ref]]
+id = "R34"
+kind = "paper"
+title = "EIP-3529 · Reduction in refunds（去掉 SELFDESTRUCT 与 SSTORE 的退款，gas token 套利失效）"
+url = "https://eips.ethereum.org/EIPS/eip-3529"
+note = "用于第 14 章要点 2：为什么「循环里写状态」是负债而不是可优化项；退款机制被砍掉之后，靠退款对冲消耗的做法不再成立。"
+recheck_by = "2028-06-01"
+
+[[ref]]
+id = "R35"
+kind = "paper"
+title = "Groth · On the Size of Pairing-based Non-interactive Arguments（Groth16, EUROCRYPT 2016）"
+url = "https://eprint.iacr.org/2016/260"
+note = "用于第 15 章要点 4：零知识证明的证明体积与验证成本量级（常数个群元素、一次配对检查），以及它需要可信设置这一代价。"
+recheck_by = "2029-01-01"
+
+[[ref]]
+id = "R36"
+kind = "paper"
+title = "Bünz et al. · Bulletproofs: Short Proofs for Confidential Transactions and More（2017/2018）"
+url = "https://eprint.iacr.org/2017/1066"
+note = "用于第 15 章要点 4：范围证明可以不用可信设置，代价是证明体积随位宽对数增长；「不泄露金额但能证明金额在区间内」的可行性出处。"
+recheck_by = "2029-01-01"
+
 

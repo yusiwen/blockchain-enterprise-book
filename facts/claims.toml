@@ -190,3 +190,48 @@ ref = "R1"
 page = "src/33-contracts-and-accountability/index.md"
 expect = ["667 小时", "83 人天"]
 note = "2,000 份补充协议 × 20 分钟 = 667 小时 ≈ 83 人天"
+
+# --- 第 2 部分（技术基础）。这一批钉的是「一改就说明理解变了」的数：
+# 要么是可复算的算术，要么是 Lab 的实测输出。数字漂了不一定是错，但必须是有意的。
+
+[[claim]]
+id = "C28"
+ref = "R19"
+page = "src/11-cryptographic-primitives/index.md"
+expect = ["1.1×10^19 年"]
+note = "2^128 = 3.4×10^38 次 ÷ 10^12 次/秒 = 3.4×10^26 秒 ÷ 3.15×10^7 秒/年 ≈ 1.1×10^19 年（算术，机器速度是本书假设）"
+
+[[claim]]
+id = "C29"
+ref = "R24"
+page = "src/12-merkle-and-state-trie/index.md"
+expect = ["28,961 倍"]
+note = "哈希链重算 15,204,352 字节 ÷ Merkle 证明 525 字节 ≈ 28,961，Lab 10 实测（65,536 叶、200 字节载荷）"
+
+[[claim]]
+id = "C30"
+ref = "R28"
+page = "src/13-consensus-internals/index.md"
+expect = ["1,521"]
+note = "n=13、f=4 时视图切换的签名验证次数：n × n × (2f+1) = 13 × 13 × 9 = 1,521，Lab 11 实算"
+
+[[claim]]
+id = "C31"
+ref = "R27"
+page = "src/13-consensus-internals/index.md"
+expect = ["13.2%"]
+note = "对手算力 30%、落后 6 个块时的追赶概率，按比特币白皮书第 11 节的式子实算（Lab 11），四位有效数字 0.1321"
+
+[[claim]]
+id = "C32"
+ref = "R32"
+page = "src/14-execution-model/index.md"
+expect = ["22,112"]
+note = "Lab 12 实测：一条只做一次 SSTORE 的程序总消耗 22,112 gas，其中 SSTORE 占 22,100，其余四条指令共 12"
+
+[[claim]]
+id = "C33"
+ref = "R36"
+page = "src/15-privacy-and-verifiable-compute/index.md"
+expect = ["43,519 字节"]
+note = "Lab 13 的位分解范围证明在 k=32 时的证明体积（每位 1,344 字节），验证 161 次模幂、约 1.98 秒"
