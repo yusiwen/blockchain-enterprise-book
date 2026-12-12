@@ -43,3 +43,31 @@ ref = "R1"
 page = "src/01-order-120-days/index.md"
 expect = ["150 笔"]
 note = "3 万元差异按小额差异拆成的笔数，用于定位成本公式的算例"
+
+[[claim]]
+id = "C07"
+ref = "R1"
+page = "src/02-verification-cost/index.md"
+expect = ["冗余法五年 1,250 万元", "结构法五年 850 万元", "平衡点 3.3 年"]
+note = "5,000,000 笔/年 × 0.5 元 × 5 年 vs 800 万 + 5,000,000 × 0.02 × 5；平衡点 800/(500万×0.48) = 3.3"
+
+[[claim]]
+id = "C08"
+ref = "R1"
+page = "src/02-verification-cost/index.md"
+expect = ["= 1,000 元/笔", "= 600 元/笔"]
+note = "争议概率从 3% 降到 1% 的节省 vs 单次争议成本从 5 万降到 3 万的节省"
+
+[[claim]]
+id = "C09"
+ref = "R1"
+page = "src/10-why-they-died/index.md"
+expect = ["600 万元/年", "≈ 7,143 元"]
+note = "9 家股东 × 0.5 FTE × 100 万 + 150 万运维；600 万 / 840 笔/年"
+
+[[claim]]
+id = "C10"
+ref = "R1"
+page = "src/25-feasibility-in-one-page/index.md"
+expect = ["≈ 18 GB/年", "≈ 0.62 元/笔", "第五年是 90 GB，第十年 180 GB"]
+note = "5,000,000 × 1.2 KB × 3 副本；(800 万/5 + 150 万)/500 万；由 Lab 7 打印"

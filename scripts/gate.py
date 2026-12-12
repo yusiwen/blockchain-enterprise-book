@@ -158,7 +158,10 @@ def check_numbers(root: Path) -> list[str]:
         if not page.exists():
             problems.append(f"claim {n['id']}: page {n['page']} does not exist")
             continue
-        text = strip_code(page.read_text(encoding="utf-8"))
+        # Raw text, not strip_code(): the numbers a claim pins usually live inside a fenced
+        # arithmetic block, and stripping fences made every one of them unregisterable —
+        # the registry then only guarded the easy half.
+        text = page.read_text(encoding="utf-8")
         for expect in n.get("expect", []):
             if expect not in text:
                 problems.append(
