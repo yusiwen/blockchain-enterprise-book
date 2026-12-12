@@ -14,7 +14,7 @@
   - [第 7 章 · 身份与权限：许可链里谁是谁](07-identity-and-access/index.md)
   - [第 8 章 · 状态、事件与份额](08-state-events-shares/index.md)
   - [第 9 章 · 代币与凭证：为什么企业链不该发币](09-tokens-and-instruments/index.md)
-  - [第 10 章 · 边界：六次失败教给我们什么](10-why-they-died/index.md)
+  - [第 10 章 · 边界：五次失败教给我们什么](10-why-they-died/index.md)
 
 - [第 2 部分 · 场景一：上游供应商融资](part2-supplier-finance/index.md)
   - [第 11 章 · 信用为什么传不下去](11-credit-that-cannot-travel/index.md)

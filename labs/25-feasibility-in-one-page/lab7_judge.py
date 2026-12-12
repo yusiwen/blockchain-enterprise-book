@@ -142,8 +142,8 @@ def judge(sc: dict) -> dict:
     for k in ("c1", "c2", "c3"):
         if s[k] == 0:
             return {"verdict": "否决", "reason": f"判据 {CRITERIA[k][0]} 为 0 分", "form": "不用链"}
-    if s["c1"] + s["c2"] + s["c3"] < 3:
-        return {"verdict": "不建议", "reason": "前三项合计低于 3 分", "form": "不用链"}
+    # 注意：三项各 0–2 分，零分已被上面拦掉，所以「合计低于 3 分」这个分支永远为假。
+    # 第一版写过它，是个死分支；删掉比留着好——留着会让读者以为有一条不存在的规则。
 
     if s["c3"] == 1 and sc["conflict_moment"] == "record":
         form = "存证"
