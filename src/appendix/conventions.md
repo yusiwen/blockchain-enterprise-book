@@ -99,7 +99,7 @@ python3 scripts/chars.py                 # 每章汉字数与所在区间
 python3 scripts/probe.py                 # 章数 / Lab 数 / 计划与实测 / 结构检查
 python3 scripts/probe.py --progress      # 重写附录里的进度表（改完最后一章后再跑）
 python3 scripts/gate.py --selftest       # 先证明检查器能报错
-python3 scripts/gate.py                  # 七项检查
+python3 scripts/gate.py                  # 八项检查
 python3 scripts/labs_smoke.py            # 每个声明的 Lab 都要跑
 bash scripts/verify.sh                   # 上面全部 + mdbook build，任一步红则非零退出
 ```

@@ -45,7 +45,7 @@
 # 构建站点（需要 mdBook 0.5+；flake 里有）
 nix develop --command mdbook build && nix develop --command mdbook serve
 
-# 验证：六步，秒级
+# 验证：七步，秒级
 bash scripts/verify.sh
 ```
 
@@ -60,9 +60,17 @@ python3 labs/18-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一
 
 每个 Lab 用退出码给结论，`--selftest` 只跑内置断言。运行产物写到 `labs/NN-slug/report/`。
 
+**六个技术 Lab 还装成了一条能跑的链**（`minichain/`，约 900 行，不引第三方依赖）：
+
+```bash
+python3 -m minichain.node demo        # 八项：建链、出块、重放对根、两种证明、三项故意破坏
+```
+
+它不复制 Lab 的代码，而是按路径读第 12、14 章那两份实现，所以链上跑出来的数与书里引用的数是同一个来源。`scripts/verify.sh` 的第五步就是它。
+
 ## 门禁检查什么
 
-`scripts/gate.py` 七项：引用双向解析（18 条来源、法律按条引用）、关键数字不漂移（27 条钉住的数字）、中文标点、填充词、表格行宽、页内链接、章节结构（勾选框与小节一一对应）。它自己也有 14 个用例的 selftest——一个安静地失去报错能力的检查器，会让它后面每一步都报「通过」。
+`scripts/gate.py` 八项：引用双向解析（36 条来源——法律按条、论文按断言、EIP 带版本）、关键数字不漂移（33 条钉住的数字）、中文标点、填充词、表格行宽、页内链接、章节结构（勾选框与小节一一对应）、孤儿页（存在的章节是否列进了 SUMMARY）。它自己也有 15 个用例的 selftest——一个安静地失去报错能力的检查器，会让它后面每一步都报「通过」。
 
 细节见 [附录 I](src/appendix/gate.md)，写作约定见 [附录 A](src/appendix/conventions.md)。
 
@@ -77,6 +85,6 @@ python3 labs/18-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一
 ## 许可
 
 - 正文（`src/` 下全部 Markdown、`README.md`）：**CC BY-NC-SA 4.0**，见 [LICENSE-BOOK.md](LICENSE-BOOK.md)
-- 代码（`scripts/`、`labs/`）：**MIT**，见 [LICENSE](LICENSE)
+- 代码（`scripts/`、`labs/`、`minichain/`）：**MIT**，见 [LICENSE](LICENSE)
 
 两个许可都不覆盖书中引用的第三方材料：法律条文按各自发布机关的条款、新闻报道按原媒体条款、数据集与平台数据按各自来源条款使用。来源清单在 [`facts/refs.toml`](facts/refs.toml)。

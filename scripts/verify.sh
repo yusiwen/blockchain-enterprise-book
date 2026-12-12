@@ -30,6 +30,9 @@ run "gate selftest"   env -u PYTHONPATH python3 scripts/gate.py --selftest
 run "quality gate"    env -u PYTHONPATH python3 scripts/gate.py --quiet
 run "counts"          env -u PYTHONPATH python3 scripts/probe.py --quiet
 run "labs"            env -u PYTHONPATH python3 scripts/labs_smoke.py --quiet
+# 六个 Lab 各自独立；这一步把它们装成的那条链跑一遍（建链 → 出块 → 重放比对
+# 两个根 → 三项故意破坏）。它比 labs 慢一点，但是唯一验证「接起来还对」的地方。
+run "minichain"       env -u PYTHONPATH python3 scripts/minichain_smoke.py --quiet
 
 MDBOOK="$(command -v mdbook || true)"
 if [ -z "${MDBOOK}" ]; then
