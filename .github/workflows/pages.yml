@@ -1,0 +1,73 @@
+name: Publish the book
+
+# Builds the site with the toolchain pinned in flake.nix, runs the same
+# scripts/verify.sh a human runs locally, and publishes to GitHub Pages.
+#
+# Where it lands: this is a project site, so it appears at
+# https://yusiwen.github.io/blockchain-enterprise-book/ . Nothing here writes a
+# CNAME file and it must not: a CNAME in this repository would claim the
+# account's domain for this project. book.toml already carries
+# site-url = "/blockchain-enterprise-book/", which is what stops the built 404
+# page from rendering unstyled under the /blockchain-enterprise-book/ base.
+#
+# The gate and the build are one step on purpose. A site published from a tree
+# the gate would reject is a page that contradicts its own repository, and the
+# numbers on that page - 27 chapters, the measured length, 8 labs - are derived
+# by scripts/probe.py, which the gate runs.
+#
+# One-time setup in the repository: Settings -> Pages -> Source: GitHub Actions.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Never let two deployments race; do not cancel one that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+
+      # verify.sh is the repository's only gate: the gate's own 14-case
+      # self-test, the quality gate (citations resolve both ways, 27 pinned
+      # numbers, punctuation, filler words, table widths, links, chapter
+      # structure), the derived counts, all 8 labs by exit code, then
+      # mdbook build into book/. A missing builder prints [SKIP] and is listed
+      # in the summary instead of passing quietly.
+      - name: Verify and build
+        run: nix develop --command bash scripts/verify.sh
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -4,9 +4,11 @@
 
 这本书不教区块链是什么，教**判断某件事该不该上链**，并在该上的时候把它做对。全书只用一把尺子：这件事上链之后，把哪一类**事实认定成本**（verification cost）降下去了，代价记在谁头上。
 
+在线阅读：<https://yusiwen.github.io/blockchain-enterprise-book/>
+
 ## 这本书的结构
 
-六个部分、27 章、8 个 Lab：
+七个部分（含「出发前」两章）、27 章、8 个 Lab、12 个附录，正文约 8.2 万汉字：
 
 | 部分 | 章 | 主题 |
 |---|---|---|
@@ -30,7 +32,7 @@
 
 ## 读这本书之前该知道的事
 
-**先读 [附录 G · 本书的可信度分级](src/appendix/credibility.md)。** 它把这本书拆成三档：哪些被机器验证过（结构、引用、Lab、构建），哪些只是内部自洽（第 1 章的算例数字算得对，但星海是虚构的），哪些没有任何人做过（没有真实企业数据、没有第三方评审、没有律师审过法律部分）。
+**先读 [附录 G · 本书的可信度分级](src/appendix/credibility.md)。** 它把这本书拆成三档：哪些被机器验证过（结构、引用、Lab、构建），哪些只是内部自洽（第 1 章的算例数字算得对，但星海是虚构的），哪些没有任何人做过（没有真实企业数据、没有外部专家评审、没有律师审过法律部分）。
 
 一句话：**这本书能让你判断一件事该不该上链，并且在要做的时候不踩已知的坑。它不能让你引用任何一个数字去说服第三方。**
 
@@ -38,13 +40,13 @@
 
 ```bash
 # 构建站点（需要 mdBook 0.5+；flake 里有）
-mdbook build && mdbook serve
+nix develop --command mdbook build && nix develop --command mdbook serve
 
 # 验证：五步，秒级
 bash scripts/verify.sh
 ```
 
-八个 Lab 全部只用 Python 标准库（3.11+），克隆下来没有依赖要装：
+八个 Lab 全部只用 Python 标准库，克隆下来没有依赖要装（在本机的 Python 3.13 上跑过）：
 
 ```bash
 python3 labs/04-hash-and-chain/lab1_hash_chain.py           # 改一个字节，看链从哪里开始全红
@@ -55,7 +57,7 @@ python3 labs/12-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一
 
 ## 门禁检查什么
 
-`scripts/gate.py` 七项：引用双向解析、关键数字不漂移、中文标点、填充词、表格行宽、页内链接、章节结构（勾选框与小节一一对应）。它自己也有 14 个用例的 selftest——一个安静地失去报错能力的检查器，会让它后面每一步都报「通过」。
+`scripts/gate.py` 七项：引用双向解析（18 条来源、法律按条引用）、关键数字不漂移（27 条钉住的数字）、中文标点、填充词、表格行宽、页内链接、章节结构（勾选框与小节一一对应）。它自己也有 14 个用例的 selftest——一个安静地失去报错能力的检查器，会让它后面每一步都报「通过」。
 
 细节见 [附录 I](src/appendix/gate.md)，写作约定见 [附录 A](src/appendix/conventions.md)。
 
@@ -63,7 +65,13 @@ python3 labs/12-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一
 
 章节清单在 [`src/SUMMARY.md`](src/SUMMARY.md)，进度见 [`src/appendix/progress.md`](src/appendix/progress.md)（由 `scripts/probe.py --progress` 生成，不是手写的）。
 
+## 这个仓库里的过程文档
+
+`AUTHORING.md`（写作契约）、`REVIEW.md`（冷读六项检查）、`DELIVERY.md`（分批交付记录）不是给读者的正文，是把「这本书怎么被写出来、怎么被检查」摊开的原始材料。27 章的状态都是「已复核」——由没有参与写作的代理按 `REVIEW.md` 逐章挑过，这一点写在附录 G 第三档里。
+
 ## 许可
 
-- 正文（`src/`、`*.md`）：CC BY-NC-SA 4.0，见 [LICENSE-BOOK.md](LICENSE-BOOK.md)
-- 代码（`scripts/`、`labs/`）：MIT，见 [LICENSE](LICENSE)
+- 正文（`src/` 下全部 Markdown、`README.md`）：**CC BY-NC-SA 4.0**，见 [LICENSE-BOOK.md](LICENSE-BOOK.md)
+- 代码（`scripts/`、`labs/`）：**MIT**，见 [LICENSE](LICENSE)
+
+两个许可都不覆盖书中引用的第三方材料：法律条文按各自发布机关的条款、新闻报道按原媒体条款、数据集与平台数据按各自来源条款使用。来源清单在 [`facts/refs.toml`](facts/refs.toml)。
