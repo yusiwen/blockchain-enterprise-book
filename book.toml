@@ -23,3 +23,9 @@ expand = true
 
 [output.html.print]
 enable = true
+
+# 正文里的 {Rn} 在渲染时变成页脚注，定义从 facts/refs.toml 生成——源文件里不出现
+# 脚注定义，所以 probe.py 的字数、gate.py 的引用双向检查、纯文本可读性都不受影响。
+# 构建因此多一个前置：python3 要在 PATH 上（flake 里有；本机也有）。
+[preprocessor.refs]
+command = "python3 scripts/mdbook_refs.py"

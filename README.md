@@ -45,11 +45,13 @@
 # 构建站点（需要 mdBook 0.5+；flake 里有）
 nix develop --command mdbook build && nix develop --command mdbook serve
 
-# 验证：七步，秒级
+# 验证：八步，秒级
 bash scripts/verify.sh
 ```
 
 `nix develop` 要求 nix 开了 flakes 与 `nix-command`（`experimental-features = nix-command flakes`）。没开、或者本机装不了 nix 时，直接用一个已有的 mdBook 0.5+ 也一样：`mdbook build && mdbook serve`，`scripts/verify.sh` 自己会去找 `PATH` 上的 mdbook，找不到再退到 `/nix/store`，都没有就打印 `[SKIP]` 而不是绿色。
+
+**构建需要 `python3`**：`book.toml` 挂了一支预处理器（`scripts/mdbook_refs.py`），把正文里的 `{Rn}` 渲染成页脚注、给附录 C 注入 36 个来源锚点。定义全部来自 `facts/refs.toml`，源文件里一个字都不加——所以字数统计与引用双向检查看到的仍是原样。没有 python3 时 `mdbook build` 会明确报预处理器无法执行，不会静默丢脚注。
 
 十四个 Lab 全部只用 Python 标准库，克隆下来没有依赖要装（在本机的 Python 3.13 上跑过）：
 

@@ -42,18 +42,21 @@ if [ "${1:-}" = "--no-build" ]; then
   echo
   echo "== mdbook build =="
   echo "[SKIP] 按 --no-build 跳过 —— 站点构建没有被验证"
-  SKIPPED="${SKIPPED}mdbook build; "
+  SKIPPED="${SKIPPED}mdbook build; footnote links; "
 elif [ -n "${MDBOOK}" ] && [ -x "${MDBOOK}" ]; then
   run "mdbook build" "${MDBOOK}" build
   # mdBook 的 404.html 用相对路径引用 css/js，而 GitHub Pages 在每个缺失的深层
   # 路径上都回这一页，浏览器按被请求的目录解析相对路径 → 深层 404 没有样式。
   # site-url 改不了它（0.5.4 的 404 模板不读），所以构建后统一改成绝对路径。
   run "404 paths"    env -u PYTHONPATH python3 scripts/fix404.py --quiet
+  # 预处理器把 {Rn} 变成页脚注、给附录 C 注入锚点；这一段核对每个脚注链接都能落地。
+  # 它必须在 build 之后跑：校验的对象是构建产物，不是源文件。
+  run "footnote links" env -u PYTHONPATH python3 scripts/mdbook_refs.py --check
 else
   echo
   echo "== mdbook build =="
   echo "[SKIP] mdbook not found —— 站点构建没有被验证"
-  SKIPPED="${SKIPPED}mdbook build; "
+  SKIPPED="${SKIPPED}mdbook build; footnote links; "
 fi
 
 echo
