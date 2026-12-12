@@ -122,6 +122,26 @@
 
 第 14 章佣金率与运费承担方没有分项算式；第 26 章「签收单平均晚 4 天」「IT 预算约营收 0.5%」是惯例值没有样本；第 27 章仲裁举证 20 人天是判断值；`R3`（77 号文）仍只有报道转述。这些都需要外部数据或法律意见，不是写作能补的。
 
-## B7 及之后
+## B7 · 发布
 
-未开始：**发布**——重填附录 G 的可信度分级（已改为「冷读由 AI 代理完成」的诚实表述）、README 计数、远端与 CI。
+- 仓库：<https://github.com/yusiwen/blockchain-enterprise-book>（公开，MIT / CC BY-NC-SA 4.0 双许可）
+- 在线阅读：<https://yusiwen.cn/blockchain-enterprise-book/>（项目站点，走账号的自定义域名；`yusiwen.github.io` 跳到同一处）
+- CI：`.github/workflows/pages.yml` 用 `flake.nix` 的工具链跑 `scripts/verify.sh`，通过才上传并部署。门禁与构建是同一步——从一个门禁会拒绝的树构建出的站点，是一页与自己的仓库矛盾的页面。
+
+发布过程发现的三个问题，都是**本地永远看不到**的那一类：
+
+1. **`flake.nix` 的 devShell 挂错了层。** `devShells.${system}` 直接是 shell，而 nix 找的是 `devShells.${system}.default`。本机 `verify.sh` 会回退到 `/nix/store` 里的 mdbook，所以这个仓库里**唯一没有被任何一次运行验过的东西**就是那个固定工具链的 flake；CI 第一次跑就报 `does not provide attribute 'devShells.x86_64-linux.default'`。
+2. **LICENSE 被判为 NOASSERTION。** MIT 正文后面跟了一段中文适用范围说明，licensee 匹配不到。适用范围本来就写在 README 与站点首屏两处，于是把 LICENSE 还原成逐字 MIT，`pyproject.toml` 补 `license = "MIT"`。现在 GitHub 报 `MIT`。
+3. **深层 404 页没有样式。** mdBook 的 `404.html` 用相对路径引用 css/js；GitHub Pages 在每个缺失路径上都回这一页，浏览器按被请求的目录解析，于是 `/23-governance/nope.html` 去找 `/23-governance/css/…`。`site-url` 救不了（0.5.4 的 404 模板不读它）。新增 `scripts/fix404.py` 作为 `verify.sh` 第六步，幂等（第二遍报 0 处）。
+
+验收（远端侧，不是本地侧）：3 次 workflow 全绿；`gh api .../git/trees/master?recursive=1` 无 `book/`、`.venv/`、`__pycache__`；`license.spdx_id == MIT`；远端 HEAD == 本地 HEAD；首页、附录 G、第 23 章均 200；CSS 绝对路径 200；深层 404 的 CSS 也从 404 变 200；`git clone --depth 1` 到 scratch 后 gate clean、27 章、8/8 Lab、47 页构建通过。
+
+## 还没做的
+
+- **HTTPS 强制**：Pages 的 `https_enforced` 仍是 false，`http://` 也通。这是账号级自定义域名的设置，改它会影响同一域名下的其他站点，留给你决定。
+- **外部评审**：仍然没有行业从业者、律师或第三方读过任何一章（附录 G 第三档）。
+- **`R3`（77 号文）**仍只有报道转述，未见条文原文。
+
+## 批次之外的一句
+
+发布前做了一次隐私审计（75 个追踪文件、8 个提交、三个过程文档）：无二进制、无凭据、无绝对路径、无主机名、无真实人名、无邮箱与电话；正文里唯一的「真实企业」陈述都挂具名公开来源。审计结论与逐项判据记在这次会话里，没有单独留文件——它是一次性的检查，不是需要维护的产物。
