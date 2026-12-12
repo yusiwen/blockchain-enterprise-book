@@ -99,3 +99,24 @@ ref = "R9"
 page = "src/13-xindan-ten-years-2025/index.md"
 expect = ["8% 到 16%"]
 note = "上海票交所 2025 年研究抽样：非核心企业确权场景的综合融资成本"
+
+[[claim]]
+id = "C15"
+ref = "R1"
+page = "src/14-why-books-dont-match/index.md"
+expect = ["7.5 人天/月", "90 人天/年"]
+note = "150 笔 × (1 − 0) × 0.05 = 7.5 人天/月；与第 1 章的 90 人天/年一致"
+
+[[claim]]
+id = "C16"
+ref = "R1"
+page = "src/15-event-level-reconciliation/index.md"
+expect = ["32,542 元", "40 / 1800"]
+note = "Lab 5 输出：报表法只见总额差 32,542 元、定位 0 个；事件级定位 40/1800"
+
+[[claim]]
+id = "C17"
+ref = "R1"
+page = "src/15-event-level-reconciliation/index.md"
+expect = ["30.0", "8.0"]
+note = "Lab 5 的人天分解：报表法 30.0（8+9+7.5+5.5），事件级 8.0（0.5+4.5+2+1）"
