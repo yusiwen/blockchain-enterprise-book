@@ -71,3 +71,31 @@ ref = "R1"
 page = "src/25-feasibility-in-one-page/index.md"
 expect = ["≈ 18 GB/年", "≈ 0.62 元/笔", "第五年是 90 GB，第十年 180 GB"]
 note = "5,000,000 × 1.2 KB × 3 副本；(800 万/5 + 150 万)/500 万；由 Lab 7 打印"
+
+[[claim]]
+id = "C11"
+ref = "R1"
+page = "src/12-life-of-a-voucher/index.md"
+expect = ["35,000 元", "1,965,000 元"]
+note = "200 万 × 7% × 90/360 = 3.5 万；实收 196.5 万。与 Lab 4 打印值一致"
+
+[[claim]]
+id = "C12"
+ref = "R1"
+page = "src/12-life-of-a-voucher/index.md"
+expect = ["996.5 万", "196.5 万"]
+note = "违约两情形：无追索合计损失 996.5 万（缺 3.5 万未收到的贴息），资金方承担 196.5 万"
+
+[[claim]]
+id = "C13"
+ref = "R4"
+page = "src/13-xindan-ten-years-2025/index.md"
+expect = ["2.57 万亿元", "1.93 万亿元", "2.85%"]
+note = "互金协会 2026-01-13 通告，截至 2025-11-30"
+
+[[claim]]
+id = "C14"
+ref = "R9"
+page = "src/13-xindan-ten-years-2025/index.md"
+expect = ["8% 到 16%"]
+note = "上海票交所 2025 年研究抽样：非核心企业确权场景的综合融资成本"
