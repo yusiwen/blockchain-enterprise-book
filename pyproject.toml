@@ -3,6 +3,8 @@ name = "blockchain-enterprise-book"
 version = "0.1.0"
 description = "《不可篡改的边界》的配套脚本与 Lab：只依赖标准库"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 
 # 有意留空依赖表：这本书的八个 Lab 全部只用 Python 标准库（hashlib、hmac、json、
 # argparse）。任何需要装包才能跑的 Lab 都必须在这里说明理由，否则读者克隆下来
