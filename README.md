@@ -4,7 +4,7 @@
 
 这本书不教区块链是什么，教**判断某件事该不该上链**，并在该上的时候把它做对。全书只用一把尺子：这件事上链之后，把哪一类**事实认定成本**（verification cost）降下去了，代价记在谁头上。
 
-在线阅读：<https://yusiwen.github.io/blockchain-enterprise-book/>
+在线阅读：<https://yusiwen.cn/blockchain-enterprise-book/>（GitHub Pages，走账号的自定义域名；`yusiwen.github.io` 会跳到这里）
 
 ## 这本书的结构
 
