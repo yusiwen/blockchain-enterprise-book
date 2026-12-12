@@ -1,0 +1,18 @@
+# 渲染产物
+book/
+tmp/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Lab 运行产物（不许进库：证据放 labs/NN/report/）
+labs/**/artifacts/
+labs/**/out/
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/

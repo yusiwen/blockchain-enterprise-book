@@ -1,0 +1,25 @@
+[book]
+title = "不可篡改的边界"
+authors = ["Siwen Yu"]
+language = "zh-CN"
+src = "src"
+description = "区块链在企业里该用在哪、不该用在哪：一条判据（跨主体的事实认定成本）、三个场景（供应商融资、多方对账、碳数据）、七种死法。讲机制，也讲它什么时候不成立"
+
+[output.html]
+site-url = "/blockchain-enterprise-book/"
+default-theme = "navy"
+preferred-dark-theme = "navy"
+smart-punctuation = false
+mathjax-support = false
+additional-css = ["css/book.css"]
+
+[output.html.fold]
+enable = true
+level = 0
+
+[output.html.search]
+limit-results = 30
+expand = true
+
+[output.html.print]
+enable = true

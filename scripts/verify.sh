@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# 这本书唯一的验证入口。任一步失败则非零退出。
+#   bash scripts/verify.sh              五步，秒级
+#   bash scripts/verify.sh --no-build   跳过 mdbook（没有工具链时）
+#
+# 自测排第一：一个安静地失去报错能力的检查器，会让它后面每一步都报「通过」。
+
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 1
+
+FAIL=0
+FAILED_STEPS=""
+SKIPPED=""
+
+run() {
+  local name="$1"; shift
+  echo
+  echo "== ${name} =="
+  if "$@"; then
+    return 0
+  fi
+  echo "[FAIL] ${name}"
+  FAIL=1
+  FAILED_STEPS="${FAILED_STEPS}${name}; "
+}
+
+# PYTHONPATH 可能是别的解释器的 site-packages（这台机器上曾把 PIL 的 3.14 构建产物
+# 塞给 3.12 用）。剥掉它，否则环境故障会被误报成内容故障。
+run "gate selftest"   env -u PYTHONPATH python3 scripts/gate.py --selftest
+run "quality gate"    env -u PYTHONPATH python3 scripts/gate.py --quiet
+run "counts"          env -u PYTHONPATH python3 scripts/probe.py --quiet
+run "labs"            env -u PYTHONPATH python3 scripts/labs_smoke.py --quiet
+
+MDBOOK="$(command -v mdbook || true)"
+if [ -z "${MDBOOK}" ]; then
+  MDBOOK="$(ls /nix/store/*-mdbook-0.5*/bin/mdbook 2>/dev/null | head -1)"
+fi
+if [ "${1:-}" = "--no-build" ]; then
+  echo
+  echo "== mdbook build =="
+  echo "[SKIP] 按 --no-build 跳过 —— 站点构建没有被验证"
+  SKIPPED="${SKIPPED}mdbook build; "
+elif [ -n "${MDBOOK}" ] && [ -x "${MDBOOK}" ]; then
+  run "mdbook build" "${MDBOOK}" build
+else
+  echo
+  echo "== mdbook build =="
+  echo "[SKIP] mdbook not found —— 站点构建没有被验证"
+  SKIPPED="${SKIPPED}mdbook build; "
+fi
+
+echo
+if [ -n "${SKIPPED}" ]; then
+  echo "not verified by this run: ${SKIPPED}"
+fi
+if [ "${FAIL}" -ne 0 ]; then
+  echo "verify FAILED: ${FAILED_STEPS}"
+  exit 1
+fi
+echo "all checks passed"

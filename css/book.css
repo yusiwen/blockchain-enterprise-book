@@ -1,0 +1,24 @@
+/* 本书的样式补丁：只做 mdBook 没提供的事。
+   颜色一律用 mdBook 自己的变量，不写死色值——五个主题都要能读。 */
+
+/* 章首元信息块：五条竖排，压紧一点，别抢正文的注意力 */
+blockquote p:first-child strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 要点清单的勾选框：留出与后面 ### 小节的视觉层次 */
+input[type="checkbox"] {
+  margin-right: 0.5em;
+}
+
+/* 表格在窄屏上允许横向滚动，别撑破正文栏 */
+table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* 代码块里的中文注释不要被拉成等宽乱码 */
+code {
+  font-variant-ligatures: none;
+}

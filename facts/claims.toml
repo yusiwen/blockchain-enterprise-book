@@ -1,0 +1,45 @@
+# 数字登记表：正文里被引用的关键数字，钉住它在哪一页、写成什么样。
+# 页面漂移而登记表没改 -> 门禁红。这是「改正一个数」必须同时改两处的机制。
+# 一条 claim 只登记已经在正文里出现的数：章节还是大纲时登记它，等于给未来写一张空头支票。
+
+[[claim]]
+id = "C01"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["7,890 万元"]
+note = "40 亿 × 6% × 120 / 365，四舍五入到万元"
+
+[[claim]]
+id = "C02"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["3.95 万元"]
+note = "200 万 × 6% × 120 / 365"
+
+[[claim]]
+id = "C03"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["855 万元"]
+note = "40 亿 × 6% × 13 / 365"
+
+[[claim]]
+id = "C04"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["5.9 万元"]
+note = "200 万 × (15% − 3%) × 90 / 365"
+
+[[claim]]
+id = "C05"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["90 个人天"]
+note = "月度 6 人天 × 12 个月 + 季度大盘"
+
+[[claim]]
+id = "C06"
+ref = "R1"
+page = "src/01-order-120-days/index.md"
+expect = ["150 笔"]
+note = "3 万元差异按小额差异拆成的笔数，用于定位成本公式的算例"
