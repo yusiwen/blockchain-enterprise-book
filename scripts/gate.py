@@ -12,6 +12,8 @@ Seven checks, each of which has caught a real defect in a book of this shape:
   6  links       SUMMARY targets exist, and an in-page link resolves from its own directory
   7  structure   a chapter claiming 已写 has one ### section per checkbox, a table inside, and
                  its stub marker gone — the checks a punctuation gate structurally cannot see
+  8  orphans     every src/NN-slug/index.md appears in SUMMARY: mdBook builds the pages SUMMARY
+                 names, so a chapter nobody listed sits on disk and stays off the site
 
 `--selftest` builds a miniature book in a temp dir and proves each check can fire. A checker
 that has quietly stopped being able to fail reports success for everything after it, which is
@@ -294,6 +296,29 @@ def check_structure(root: Path) -> list[str]:
     return problems
 
 
+def check_orphans(root: Path) -> list[str]:
+    """A chapter file SUMMARY does not list is a chapter the reader never gets.
+
+    mdBook builds the pages SUMMARY names. A chapter directory nobody linked stays on
+    disk, passes every other check here (they all ask about pages that exist), and is
+    absent from the site — three chapters of this book spent weeks in exactly that
+    state while the gate reported clean.
+    """
+    src = root / "src"
+    summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
+    listed = {t.split("#")[0] for _, t in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", summary)}
+    problems = []
+    for d in sorted(src.iterdir()):
+        if not d.is_dir() or not CHAPTER_DIR.match(d.name):
+            continue
+        rel = f"{d.name}/index.md"
+        if rel not in listed:
+            problems.append(
+                f"src/{rel}: chapter is not listed in SUMMARY.md — mdBook will not build it"
+            )
+    return problems
+
+
 def check_all(root: Path) -> list[str]:
     refs, problems = check_refs(root)
     return (
@@ -306,6 +331,7 @@ def check_all(root: Path) -> list[str]:
         + check_tables(root)
         + check_links(root)
         + check_structure(root)
+        + check_orphans(root)
     )
 
 
@@ -350,7 +376,7 @@ BODY_TAIL = """
 
 
 def fixture(tmp: Path, refs: str = CLEAN_REF, claims: str = CLEAN_CLAIM,
-            body: str | None = None) -> Path:
+            body: str | None = None, orphan: bool = False) -> Path:
     (tmp / "facts").mkdir(parents=True)
     (tmp / "facts" / "refs.toml").write_text(refs, encoding="utf-8")
     (tmp / "facts" / "claims.toml").write_text(claims, encoding="utf-8")
@@ -366,6 +392,11 @@ def fixture(tmp: Path, refs: str = CLEAN_REF, claims: str = CLEAN_CLAIM,
     )
     (tmp / "src" / "01-a" / "index.md").write_text(page, encoding="utf-8")
     (tmp / "src" / "SUMMARY.md").write_text("# Summary\n\n- [第 1 章](01-a/index.md)\n", encoding="utf-8")
+    if orphan:
+        (tmp / "src" / "02-b").mkdir(parents=True)
+        (tmp / "src" / "02-b" / "index.md").write_text(
+            "# 第 2 章 · 测试\n\n> - **状态**: 大纲 — 待写\n", encoding="utf-8"
+        )
     return tmp
 
 
@@ -413,6 +444,7 @@ def selftest() -> int:
     case("stub marker under a written status", "stub marker is still there",
          body=("# 第 1 章 · 测试\n\n> - **状态**: 已写 — 只有要点清单，没有成章正文\n\n7,890 万元{R1}。\n\n"
                "## 要点清单\n\n- [ ] 一笔货款要走哪七站\n" + BODY_TAIL + "\n## 自测\n\n1. 问。\n"))
+    case("chapter file that SUMMARY never lists", "is not listed in SUMMARY.md", orphan=True)
 
     failures = 0
     for name, expect, kw in cases:

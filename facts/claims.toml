@@ -35,7 +35,7 @@ id = "C05"
 ref = "R1"
 page = "src/01-order-120-days/index.md"
 expect = ["90 个人天"]
-note = "第 1 章与第 14 章同源：每月 150 笔小额差异 × 0.05 人天/笔 = 7.5 人天，12 个月 = 90 人天。冷读时删掉了「× 0.8 的可自动定位比例」——正文自己承认可自动定位比例是零，乘 0.8 与它自相矛盾"
+note = "第 1 章与第 20 章同源：每月 150 笔小额差异 × 0.05 人天/笔 = 7.5 人天，12 个月 = 90 人天。冷读时删掉了「× 0.8 的可自动定位比例」——正文自己承认可自动定位比例是零，乘 0.8 与它自相矛盾"
 
 [[claim]]
 id = "C06"
@@ -68,84 +68,84 @@ note = "9 家股东 × 0.5 FTE × 100 万 + 150 万运维；600 万 / 840 笔/�
 [[claim]]
 id = "C10"
 ref = "R1"
-page = "src/25-feasibility-in-one-page/index.md"
+page = "src/31-feasibility-in-one-page/index.md"
 expect = ["≈ 18 GB/年", "≈ 0.62 元/笔", "第五年是 90 GB，第十年 180 GB"]
 note = "5,000,000 × 1.2 KB × 3 副本；(800 万/5 + 150 万)/500 万；由 Lab 7 打印"
 
 [[claim]]
 id = "C11"
 ref = "R1"
-page = "src/12-life-of-a-voucher/index.md"
+page = "src/18-life-of-a-voucher/index.md"
 expect = ["35,000 元", "1,965,000 元"]
 note = "200 万 × 7% × 90/360 = 3.5 万；实收 196.5 万。与 Lab 4 打印值一致"
 
 [[claim]]
 id = "C12"
 ref = "R1"
-page = "src/12-life-of-a-voucher/index.md"
+page = "src/18-life-of-a-voucher/index.md"
 expect = ["996.5 万", "196.5 万"]
 note = "违约两情形：无追索合计损失 996.5 万（缺 3.5 万未收到的贴息），资金方承担 196.5 万"
 
 [[claim]]
 id = "C13"
 ref = "R4"
-page = "src/13-xindan-ten-years-2025/index.md"
+page = "src/19-xindan-ten-years-2025/index.md"
 expect = ["2.57 万亿元", "1.93 万亿元", "2.85%"]
 note = "互金协会 2026-01-13 通告，截至 2025-11-30"
 
 [[claim]]
 id = "C14"
 ref = "R9"
-page = "src/13-xindan-ten-years-2025/index.md"
+page = "src/19-xindan-ten-years-2025/index.md"
 expect = ["8% 到 16%"]
 note = "上海票交所 2025 年研究抽样：非核心企业确权场景的综合融资成本"
 
 [[claim]]
 id = "C15"
 ref = "R1"
-page = "src/14-why-books-dont-match/index.md"
+page = "src/20-why-books-dont-match/index.md"
 expect = ["7.5 人天/月", "90 人天/年"]
 note = "150 笔 × (1 − 0) × 0.05 = 7.5 人天/月；与第 1 章的 90 人天/年一致"
 
 [[claim]]
 id = "C16"
 ref = "R1"
-page = "src/15-event-level-reconciliation/index.md"
+page = "src/21-event-level-reconciliation/index.md"
 expect = ["32,542 元", "40 / 1800"]
 note = "Lab 5 输出：报表法只见总额差 32,542 元、定位 0 个；事件级定位 40/1800"
 
 [[claim]]
 id = "C17"
 ref = "R1"
-page = "src/15-event-level-reconciliation/index.md"
+page = "src/21-event-level-reconciliation/index.md"
 expect = ["30.0", "8.0"]
 note = "Lab 5 的人天分解：报表法 30.0（8+9+7.5+5.5），事件级 8.0（0.5+4.5+2+1）"
 
 [[claim]]
 id = "C18"
 ref = "R1"
-page = "src/17-why-emissions-data-is-not-trusted/index.md"
+page = "src/23-why-emissions-data-is-not-trusted/index.md"
 expect = ["6,960 吨", "6,120 吨"]
 note = "12,000 MWh × 0.58 = 6,960 t；换 0.51 因子 = 6,120 t，差 840 t（12%）"
 
 [[claim]]
 id = "C19"
 ref = "R1"
-page = "src/18-evidence-chain-for-mrv/index.md"
+page = "src/24-evidence-chain-for-mrv/index.md"
 expect = ["6,960 tCO2e", "INSUFFICIENT EVIDENCE"]
 note = "Lab 6：1 个场景出数、4 个拒答；数字由 Lab 打印"
 
 [[claim]]
 id = "C20"
 ref = "R8"
-page = "src/19-upstream-fraud/index.md"
+page = "src/25-upstream-fraud/index.md"
 expect = ["2026-01-01", "2027-09-30"]
 note = "CBAM 正式实施与首次清缴时点"
 
 [[claim]]
 id = "C21"
 ref = "R7"
-page = "src/19-upstream-fraud/index.md"
+page = "src/25-upstream-fraud/index.md"
 expect = ["2027-02-18"]
 note = "电池数字护照强制日期"
 
@@ -173,20 +173,20 @@ note = "Lab 3 输出：正常拆分守恒；篡改一条后重放差异被抓住
 [[claim]]
 id = "C25"
 ref = "R1"
-page = "src/23-governance/index.md"
+page = "src/29-governance/index.md"
 expect = ["5 乘 2 除 3 等于 3.33", "等于 80.8%"]
 note = "五成员三分之二向上取整成 4 票；加权表决星海 40/49.5 = 80.8%"
 
 [[claim]]
 id = "C26"
 ref = "R1"
-page = "src/26-seven-ways-to-die/index.md"
+page = "src/32-seven-ways-to-die/index.md"
 expect = ["3,945 万元"]
 note = "40 亿 × 6% × 60 / 365：账期从 120 天拉到 180 天省下的资金占用"
 
 [[claim]]
 id = "C27"
 ref = "R1"
-page = "src/27-contracts-and-accountability/index.md"
+page = "src/33-contracts-and-accountability/index.md"
 expect = ["667 小时", "83 人天"]
 note = "2,000 份补充协议 × 20 分钟 = 667 小时 ≈ 83 人天"

@@ -31,23 +31,23 @@
 | 8 | 第 1 部分 | [状态、事件与份额](../08-state-events-shares/index.md) | 已复核 | 3400 | 2738 | 有 |
 | 9 | 第 1 部分 | [代币与凭证：为什么企业链不该发币](../09-tokens-and-instruments/index.md) | 已复核 | 3300 | 2781 | — |
 | 10 | 第 1 部分 | [边界：五次失败教给我们什么](../10-why-they-died/index.md) | 已复核 | 3300 | 2840 | — |
-| 11 | 第 2 部分 | [信用为什么传不下去](../11-credit-that-cannot-travel/index.md) | 已复核 | 3300 | 2903 | — |
-| 12 | 第 2 部分 | [一条凭证的完整生命周期](../12-life-of-a-voucher/index.md) | 已复核 | 3400 | 2917 | 有 |
-| 13 | 第 2 部分 | [信单十年，与 2025 年的整改](../13-xindan-ten-years-2025/index.md) | 已复核 | 3700 | 2851 | — |
-| 14 | 第 3 部分 | [账为什么对不上](../14-why-books-dont-match/index.md) | 已复核 | 3300 | 2885 | — |
-| 15 | 第 3 部分 | [事件级对账：让差异可定位](../15-event-level-reconciliation/index.md) | 已复核 | 3400 | 2961 | 有 |
-| 16 | 第 3 部分 | [边界：对账不是清算](../16-reconciliation-is-not-clearing/index.md) | 已复核 | 3300 | 2809 | — |
-| 17 | ? | [排放数据为什么不被采信](../17-why-emissions-data-is-not-trusted/index.md) | 已复核 | 3300 | 2763 | — |
-| 18 | ? | [证据链设计：把核查锚定到监测层](../18-evidence-chain-for-mrv/index.md) | 已复核 | 3400 | 2746 | 有 |
-| 19 | ? | [链不防源头造假](../19-upstream-fraud/index.md) | 已复核 | 3300 | 2747 | — |
-| 20 | 第 5 部分 | [选型：联盟链、私有链、公链，或者不用链](../20-choosing-a-platform/index.md) | 已复核 | 3300 | 3060 | — |
-| 21 | 第 5 部分 | [数据架构：原文在链下，哈希在链上](../21-data-architecture/index.md) | 已复核 | 3300 | 2863 | — |
-| 22 | 第 5 部分 | [性能、成本与运维的真实数字](../22-performance-and-cost/index.md) | 已复核 | 3300 | 2864 | 有 |
-| 23 | 第 5 部分 | [治理：章程比代码重要](../23-governance/index.md) | 已复核 | 3300 | 3881 | — |
-| 24 | 第 5 部分 | [安全与合规：密钥、密评、备案、数据出境](../24-security-and-compliance/index.md) | 已复核 | 3300 | 4281 | — |
-| 25 | 第 6 部分 | [一页纸可行性判定](../25-feasibility-in-one-page/index.md) | 已复核 | 3300 | 3085 | 有 |
-| 26 | 第 6 部分 | [从 POC 到生产：七种死法](../26-seven-ways-to-die/index.md) | 已复核 | 3700 | 3994 | — |
-| 27 | 第 6 部分 | [组织与合同：谁出钱、谁签字、谁担责](../27-contracts-and-accountability/index.md) | 已复核 | 3300 | 3885 | — |
+| 11 | 第 3 部分 | [信用为什么传不下去](../17-credit-that-cannot-travel/index.md) | 已复核 | 3300 | 2903 | — |
+| 12 | 第 3 部分 | [一条凭证的完整生命周期](../18-life-of-a-voucher/index.md) | 已复核 | 3400 | 2917 | 有 |
+| 13 | 第 3 部分 | [信单十年，与 2025 年的整改](../19-xindan-ten-years-2025/index.md) | 已复核 | 3700 | 2851 | — |
+| 14 | 第 4 部分 | [账为什么对不上](../20-why-books-dont-match/index.md) | 已复核 | 3300 | 2885 | — |
+| 15 | 第 4 部分 | [事件级对账：让差异可定位](../21-event-level-reconciliation/index.md) | 已复核 | 3400 | 2961 | 有 |
+| 16 | 第 4 部分 | [边界：对账不是清算](../22-reconciliation-is-not-clearing/index.md) | 已复核 | 3300 | 2809 | — |
+| 17 | ? | [排放数据为什么不被采信](../23-why-emissions-data-is-not-trusted/index.md) | 已复核 | 3300 | 2763 | — |
+| 18 | ? | [证据链设计：把核查锚定到监测层](../24-evidence-chain-for-mrv/index.md) | 已复核 | 3400 | 2746 | 有 |
+| 19 | ? | [链不防源头造假](../25-upstream-fraud/index.md) | 已复核 | 3300 | 2747 | — |
+| 20 | 第 6 部分 | [选型：联盟链、私有链、公链，或者不用链](../26-choosing-a-platform/index.md) | 已复核 | 3300 | 3060 | — |
+| 21 | 第 6 部分 | [数据架构：原文在链下，哈希在链上](../27-data-architecture/index.md) | 已复核 | 3300 | 2863 | — |
+| 22 | 第 6 部分 | [性能、成本与运维的真实数字](../28-performance-and-cost/index.md) | 已复核 | 3300 | 2864 | 有 |
+| 23 | 第 6 部分 | [治理：章程比代码重要](../29-governance/index.md) | 已复核 | 3300 | 3881 | — |
+| 24 | 第 6 部分 | [安全与合规：密钥、密评、备案、数据出境](../30-security-and-compliance/index.md) | 已复核 | 3300 | 4281 | — |
+| 25 | 第 7 部分 | [一页纸可行性判定](../31-feasibility-in-one-page/index.md) | 已复核 | 3300 | 3085 | 有 |
+| 26 | 第 7 部分 | [从 POC 到生产：七种死法](../32-seven-ways-to-die/index.md) | 已复核 | 3700 | 3994 | — |
+| 27 | 第 7 部分 | [组织与合同：谁出钱、谁签字、谁担责](../33-contracts-and-accountability/index.md) | 已复核 | 3300 | 3885 | — |
 
 <!-- progress:end -->
 

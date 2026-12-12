@@ -24,8 +24,8 @@
 
 ## 三条阅读路径
 
-- **决策者**（约 1.5 小时）：第 1、2、10、25 章 + 附录 D、G
-- **工程师**（约 12 小时 + Lab）：第 4、7、8 章 → 第 12 或 15 或 18 章 → 第 20–24 章
+- **决策者**（约 1.5 小时）：第 1、2、10、31 章 + 附录 D、G
+- **工程师**（约 12 小时 + Lab）：第 4、7、8 章 → 第 18 或 21 或 24 章 → 第 26–30 章
 - **评审**（约 40 分钟）：第 2、10 章 + 附录 D、E
 
 详见 [附录 J · 三条阅读路径](src/appendix/reading.md)。
@@ -52,7 +52,7 @@ bash scripts/verify.sh
 
 ```bash
 python3 labs/04-hash-and-chain/lab1_hash_chain.py           # 改一个字节，看链从哪里开始全红
-python3 labs/12-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一生 + 两种追索条款
+python3 labs/18-life-of-a-voucher/lab4_voucher_flow.py      # 一份凭证的一生 + 两种追索条款
 ```
 
 每个 Lab 用退出码给结论，`--selftest` 只跑内置断言。运行产物写到 `labs/NN-slug/report/`。
