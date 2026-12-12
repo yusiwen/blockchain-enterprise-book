@@ -120,3 +120,31 @@ ref = "R1"
 page = "src/15-event-level-reconciliation/index.md"
 expect = ["30.0", "8.0"]
 note = "Lab 5 的人天分解：报表法 30.0（8+9+7.5+5.5），事件级 8.0（0.5+4.5+2+1）"
+
+[[claim]]
+id = "C18"
+ref = "R1"
+page = "src/17-why-emissions-data-is-not-trusted/index.md"
+expect = ["6,960 吨", "6,120 吨"]
+note = "12,000 MWh × 0.58 = 6,960 t；换 0.51 因子 = 6,120 t，差 840 t（12%）"
+
+[[claim]]
+id = "C19"
+ref = "R1"
+page = "src/18-evidence-chain-for-mrv/index.md"
+expect = ["6,960 tCO2e", "INSUFFICIENT EVIDENCE"]
+note = "Lab 6：1 个场景出数、4 个拒答；数字由 Lab 打印"
+
+[[claim]]
+id = "C20"
+ref = "R8"
+page = "src/19-upstream-fraud/index.md"
+expect = ["2026-01-01", "2027-09-30"]
+note = "CBAM 正式实施与首次清缴时点"
+
+[[claim]]
+id = "C21"
+ref = "R7"
+page = "src/19-upstream-fraud/index.md"
+expect = ["2027-02-18"]
+note = "电池数字护照强制日期"

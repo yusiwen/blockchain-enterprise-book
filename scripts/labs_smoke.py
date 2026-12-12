@@ -79,8 +79,10 @@ def main(argv: list[str]) -> int:
             continue
         r = subprocess.run([sys.executable, str(prog)], capture_output=True, text=True, timeout=120)
         if r.returncode == 0:
-            tail = (r.stdout.strip().splitlines() or ["(no output)"])[-1]
-            rows.append((num, chapter, status, "PASS", tail[:70]))
+            lines = [ln for ln in r.stdout.strip().splitlines()
+                     if ln.strip() and set(ln.strip()) - set("=-")]
+            tail = lines[-1] if lines else "(no output)"
+            rows.append((num, chapter, status, "PASS", tail.strip()[:70]))
         else:
             rows.append((num, chapter, status, "FAIL", f"exit {r.returncode}: {r.stderr.strip()[:80]}"))
             failures += 1
