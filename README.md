@@ -42,9 +42,11 @@
 # 构建站点（需要 mdBook 0.5+；flake 里有）
 nix develop --command mdbook build && nix develop --command mdbook serve
 
-# 验证：五步，秒级
+# 验证：六步，秒级
 bash scripts/verify.sh
 ```
+
+`nix develop` 要求 nix 开了 flakes 与 `nix-command`（`experimental-features = nix-command flakes`）。没开、或者本机装不了 nix 时，直接用一个已有的 mdBook 0.5+ 也一样：`mdbook build && mdbook serve`，`scripts/verify.sh` 自己会去找 `PATH` 上的 mdbook，找不到再退到 `/nix/store`，都没有就打印 `[SKIP]` 而不是绿色。
 
 八个 Lab 全部只用 Python 标准库，克隆下来没有依赖要装（在本机的 Python 3.13 上跑过）：
 
