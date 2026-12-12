@@ -138,7 +138,7 @@
 
 ## 还没做的
 
-- **HTTPS 强制**：Pages 的 `https_enforced` 仍是 false，`http://` 也通。这是账号级自定义域名的设置，改它会影响同一域名下的其他站点，留给你决定。
+- **HTTPS 强制**：已开（`https_enforced=true`）。我起初判断它是账号级设置、开了会影响同域名下其他站点，这是错的——`agent-rl-handbook`、`llm-inference-book`、`minfer` 三个站点各自都是 `enforced=true`，项目站点是按仓库设的。开启后 `http://` 全部 301 到 `https://`，证书 `CN=yusiwen.cn` 有效至 2027-01-25。一个陷阱：刚开完查根路径仍返回 200，那是 Fastly 上 `max-age=600` 的旧缓存（`X-Cache: HIT`, `Age: 562`），十分钟后才变 301——别把它当成没生效。
 - **外部评审**：仍然没有行业从业者、律师或第三方读过任何一章（附录 G 第三档）。
 - **`R3`（77 号文）**仍只有报道转述，未见条文原文。
 
