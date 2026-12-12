@@ -42,6 +42,10 @@ if [ "${1:-}" = "--no-build" ]; then
   SKIPPED="${SKIPPED}mdbook build; "
 elif [ -n "${MDBOOK}" ] && [ -x "${MDBOOK}" ]; then
   run "mdbook build" "${MDBOOK}" build
+  # mdBook 的 404.html 用相对路径引用 css/js，而 GitHub Pages 在每个缺失的深层
+  # 路径上都回这一页，浏览器按被请求的目录解析相对路径 → 深层 404 没有样式。
+  # site-url 改不了它（0.5.4 的 404 模板不读），所以构建后统一改成绝对路径。
+  run "404 paths"    env -u PYTHONPATH python3 scripts/fix404.py --quiet
 else
   echo
   echo "== mdbook build =="
