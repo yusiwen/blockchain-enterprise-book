@@ -169,3 +169,24 @@ ref = "R1"
 page = "src/08-state-events-shares/index.md"
 expect = ["10,000,000 元 = 面值", "6,999,999 元 vs 快照 7,000,000 元"]
 note = "Lab 3 输出：正常拆分守恒；篡改一条后重放差异被抓住"
+
+[[claim]]
+id = "C25"
+ref = "R1"
+page = "src/23-governance/index.md"
+expect = ["5 乘 2 除 3 等于 3.33", "等于 80.8%"]
+note = "五成员三分之二向上取整成 4 票；加权表决星海 40/49.5 = 80.8%"
+
+[[claim]]
+id = "C26"
+ref = "R1"
+page = "src/26-seven-ways-to-die/index.md"
+expect = ["3,945 万元"]
+note = "40 亿 × 6% × 60 / 365：账期从 120 天拉到 180 天省下的资金占用"
+
+[[claim]]
+id = "C27"
+ref = "R1"
+page = "src/27-contracts-and-accountability/index.md"
+expect = ["667 小时", "83 人天"]
+note = "2,000 份补充协议 × 20 分钟 = 667 小时 ≈ 83 人天"
