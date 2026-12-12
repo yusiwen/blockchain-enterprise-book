@@ -1,0 +1,110 @@
+{
+  "block_gas_limit": 30000000,
+  "sstore_set": 20000,
+  "sstore_reset": 2900,
+  "loop_max_read_only": 13927,
+  "loop_max_read_write": 5929,
+  "reentry_v1": {
+    "received": 6,
+    "vault_cash": 2,
+    "debt": 115792089237316195423570985008687907853269984665640564039457584007913129639933,
+    "status": "STOP"
+  },
+  "selectors": {
+    "transfer(address,uint256)": "0xa9059cbb",
+    "balanceOf(address)": "0x70a08231",
+    "withdraw(uint256)": "0x2e1a7d4d"
+  },
+  "scenarios": [
+    {
+      "name": "① 一条 SSTORE（新建槽）",
+      "verdict": "22,112 gas",
+      "why": "SSTORE 22,100（含 2,100 冷访问）占 99.9%，其余四条指令合计 12"
+    },
+    {
+      "name": "storage，改写已有槽",
+      "verdict": "2,906",
+      "why": "SSTORE 非 0 -> 非 0 = 2,900（槽已预热）"
+    },
+    {
+      "name": "storage，清空一个槽",
+      "verdict": "-1,894",
+      "why": "收 2,900、退 4,800，再加 6 的指令，净 -1,894（真实规则把退款上限压到用量的五分之一，这里没模拟）"
+    },
+    {
+      "name": "memory，一个字",
+      "verdict": "12",
+      "why": "MSTORE 3 + 首字扩容 3"
+    },
+    {
+      "name": "calldata，一个字",
+      "verdict": "512",
+      "why": "32 字节 × 16（非零字节），在交易层收，不在指令里收"
+    },
+    {
+      "name": "只读 10 个持有人",
+      "verdict": "21,571 gas",
+      "why": "2,157/人，占区块 0%"
+    },
+    {
+      "name": "只读 100 个持有人",
+      "verdict": "215,431 gas",
+      "why": "2,154/人，占区块 0%"
+    },
+    {
+      "name": "只读 1,000 个持有人",
+      "verdict": "2,154,031 gas",
+      "why": "2,154/人，占区块 7%"
+    },
+    {
+      "name": "读并改写 100 个份额",
+      "verdict": "503,331 gas",
+      "why": "5,033/人，占区块 1%"
+    },
+    {
+      "name": "读并改写 1,000 个份额",
+      "verdict": "5,057,331 gas",
+      "why": "5,057/人，占区块 16%"
+    },
+    {
+      "name": "读并改写 6,000 个份额",
+      "verdict": "装不下",
+      "why": "超出 30,000,000 的区块上限"
+    },
+    {
+      "name": "循环的天花板",
+      "verdict": "只读 13,927 / 改写 5,929",
+      "why": "刚好把一个 30,000,000 的区块烧完的人数；再多一人，这笔交易永远不可能成功"
+    },
+    {
+      "name": "重入 v1 先交互后生效",
+      "verdict": "取空，拿到 6",
+      "why": "柜台 8 -> 2，债权 3 -> 2^256-3，调用深度 6"
+    },
+    {
+      "name": "重入 v2 检查-生效-交互",
+      "verdict": "失败，拿到 3",
+      "why": "柜台 8 -> 5，债权 3 -> 0，调用深度 3"
+    },
+    {
+      "name": "顶层 REVERT",
+      "verdict": "22,106 gas",
+      "why": "槽 1 结算后 = 0（写入被退回），燃料 22,106 照付"
+    },
+    {
+      "name": "transfer(address,uint256)",
+      "verdict": "0xa9059cbb",
+      "why": "keccak256 的前 4 字节"
+    },
+    {
+      "name": "balanceOf(address)",
+      "verdict": "0x70a08231",
+      "why": "keccak256 的前 4 字节"
+    },
+    {
+      "name": "withdraw(uint256)",
+      "verdict": "0x2e1a7d4d",
+      "why": "keccak256 的前 4 字节"
+    }
+  ]
+}

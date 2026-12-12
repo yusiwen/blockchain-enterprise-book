@@ -1,0 +1,29 @@
+{
+  "k": 32,
+  "honest_ok": true,
+  "honest_why": "通过",
+  "payload_hash": "68b03b67273dbc6d4cb39e11a243d78b5c81886bb1654295f4a3586fca7b656e",
+  "x": 1234567,
+  "proof_bytes": 43519,
+  "prove_ms": 1989.5002110024507,
+  "verify_ms": 1981.3546359982865,
+  "modexp": 161,
+  "bit_bytes": 1344,
+  "toobig_x": 4294979641,
+  "toobig_low": 12345,
+  "toobig_prover_refused": true,
+  "toobig_cheat_ok": false,
+  "toobig_why": "位分解之和与承诺不一致（越界值在这里被拦下）",
+  "nonbinary_ok": false,
+  "nonbinary_why": "承诺到 2 的一位数按 0 说谎，OR 证明不通过",
+  "all_expected": true,
+  "leaks": [
+    "位长 k：证明长度与 k 成正比，验证方看一眼长度就知道 x < 2^k。换句话说，它证的是「小」，同时也宣布了「多大算小」——这个下界本身就是信息。",
+    "验证成本：模幂次数 = (k+1) + 4k，随 k 线性增长；链上验证要按这个付钱。",
+    "点对点的时序：证明生成耗时随 k 变化，测时间可以估出 k，也能猜出你在证多大的数。",
+    "盲因子复用：同一个 r_x 用在两条承诺上，两条一减就得到 g^{x1-x2}，差值泄露。",
+    "群参数与 h：本书的玩具用固定 MODP 群与固定 h，没有可信设置，也不证明 h 的离散对数无人知晓。",
+    "没有零知识以外的性质：不隐藏「有人在证明」这件事，不做批验证，不做随机性可验证。"
+  ],
+  "command": "python3 lab13_range_proof.py --report"
+}

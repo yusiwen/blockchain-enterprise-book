@@ -16,6 +16,14 @@
   - [第 9 章 · 代币与凭证：为什么企业链不该发币](09-tokens-and-instruments/index.md)
   - [第 10 章 · 边界：五次失败教给我们什么](10-why-they-died/index.md)
 
+- [第 2 部分 · 技术基础：机制靠什么成立](part2-tech-foundations/index.md)
+  - [第 11 章 · 密码学原语：哈希、签名、承诺](11-cryptographic-primitives/index.md)
+  - [第 12 章 · 从哈希链到状态树：数据结构的代价](12-merkle-and-state-trie/index.md)
+  - [第 13 章 · 共识内部：从投票到终结](13-consensus-internals/index.md)
+  - [第 14 章 · 执行模型：合约到底怎么跑](14-execution-model/index.md)
+  - [第 15 章 · 隐私与可验证计算：不泄露明细但要能证明](15-privacy-and-verifiable-compute/index.md)
+  - [第 16 章 · 规模与互操作：从单链到多链](16-scale-and-interop/index.md)
+
 - [第 3 部分 · 场景一：上游供应商融资](part3-supplier-finance/index.md)
   - [第 17 章 · 信用为什么传不下去](17-credit-that-cannot-travel/index.md)
   - [第 18 章 · 一条凭证的完整生命周期](18-life-of-a-voucher/index.md)

@@ -1,0 +1,86 @@
+{
+  "htlc": {
+    "open_height": 1000,
+    "deadline": 44200,
+    "amount_fen": 200000000,
+    "hashlock": "3fdb4365e3a272c189bac696cbc920c5278dde8d7c8c6ebd027e06d66d2ab24f",
+    "paths": {
+      "success": {
+        "accepted": true,
+        "note": "原像正确，恒星精工在高度 1040 取走 2,000,000.00 元",
+        "state": "claimed",
+        "height": 1040
+      },
+      "refund": {
+        "accepted": true,
+        "note": "期限已过，星海装备在高度 44201 取回 2,000,000.00 元",
+        "state": "refunded",
+        "height": 44201
+      }
+    },
+    "rejects": [
+      [
+        "期限内退款",
+        false,
+        "高度 1010 未到期限 44200，退款被拒"
+      ],
+      [
+        "错原像取款",
+        false,
+        "原像的哈希与 hashlock 不符"
+      ],
+      [
+        "二次取款",
+        false,
+        "状态已是 claimed，同一笔锁不能结算两次"
+      ],
+      [
+        "到期日当天退款",
+        false,
+        "高度 44200 未到期限 44200，退款被拒"
+      ],
+      [
+        "过期后取款",
+        false,
+        "高度 44201 已过期限 44200，只剩退款一条路"
+      ]
+    ],
+    "deadline_width": 43200
+  },
+  "light_client": {
+    "blocks": 6,
+    "header_bytes": 200,
+    "chain": {
+      "ok": true,
+      "first_bad": -1,
+      "why": "6 个块头从检查点 #99 延伸，未断链"
+    },
+    "inclusion": {
+      "height": 103,
+      "txid": "tx-103-4",
+      "in_chain": true,
+      "why": "根匹配",
+      "proof_len": 3,
+      "root": "ac9ac468fd011c6239f981c01ea38ccc2591c7f4e6e861028212e70ef817ccd9"
+    },
+    "tamper_header": {
+      "detected": true,
+      "first_bad": 4,
+      "why": "第 104 块的块头哈希与内容不符",
+      "height": 104
+    },
+    "tamper_rehashed": {
+      "detected": true,
+      "first_bad": 5,
+      "why": "第 105 块的父哈希断链",
+      "height": 105
+    },
+    "tamper_body": {
+      "rejected": true,
+      "why": "根不匹配"
+    },
+    "headers_per_year": 15768000,
+    "headers_per_year_bytes": 3153600000
+  },
+  "failures": 0
+}
