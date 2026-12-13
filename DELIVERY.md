@@ -247,6 +247,8 @@ B9 把六个技术 Lab 接成了一条链，但十个业务 Lab 仍是互不相�
 
 另加 `CODE.md`：三层代码的地图（`labs/` 十四个演示件、`minichain/` 一条链、`scenario/` 一条业务流）、三条命令、以及「这套代码不是什么」三条边界。读者克隆下来第一件事是找它，之前没有。
 
+**把每种跑法都跑一遍时发现的一个真缺陷**：部署交易不改 `state_root`。`chain.apply()` 在 `deploy` 分支只把字节码放进 `world.code`，没有往 trie 写任何东西，于是「部署前」与「部署后」两个不同的世界共用一个根——根漏报了状态，而「根能代表状态」正是第 12 章的全部前提。`--keep` 把 `blocks.jsonl` 留在磁盘上时一眼看得出（块 0 与块 1 的 `state_root` 相同）。修法是把代码哈希写进 trie（`code:<addr>`），真实链里账户的 `codeHash` 本来就是状态的一部分。修完块 1 的根从 `db77…` 变 `cba648…`，`minichain demo` 第 8 项引用的旧根/新根也随之变化，第 2 部分首页的两个短前缀同步更新。
+
 ## 还没做的
 
 - **HTTPS 强制**：已开（`https_enforced=true`）。我起初判断它是账号级设置、开了会影响同域名下其他站点，这是错的——`agent-rl-handbook`、`llm-inference-book`、`minfer` 三个站点各自都是 `enforced=true`，项目站点是按仓库设的。开启后 `http://` 全部 301 到 `https://`，证书 `CN=yusiwen.cn` 有效至 2027-01-25。一个陷阱：刚开完查根路径仍返回 200，那是 Fastly 上 `max-age=600` 的旧缓存（`X-Cache: HIT`, `Age: 562`），十分钟后才变 301——别把它当成没生效。

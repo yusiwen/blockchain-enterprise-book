@@ -78,6 +78,10 @@ class Chain:
                 raise Rejected("燃料不足（部署）")
             self.world.code[tx.to] = prog
             used += cost
+            # 部署也必须改状态：代码哈希进 trie。真实链里账户的 codeHash 就是状态的一部分；
+            # 少了这一笔，部署前后两个不同的世界会共用同一个 state_root——根漏报了状态，
+            # 而「根能代表状态」是这本书第 12 章的全部前提。
+            self.trie.put(f"code:{tx.to}", sha(tx.source.encode()).hex())
             status = "STOP"
         else:
             prog = self.world.code.get(tx.to)
