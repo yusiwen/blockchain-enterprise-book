@@ -45,7 +45,7 @@
 # 构建站点（需要 mdBook 0.5+；flake 里有）
 nix develop --command mdbook build && nix develop --command mdbook serve
 
-# 验证：八步，秒级
+# 验证：九步，秒级
 bash scripts/verify.sh
 ```
 
@@ -69,6 +69,14 @@ python3 -m minichain.node demo        # 八项：建链、出块、重放对根�
 ```
 
 它不复制 Lab 的代码，而是按路径读第 12、14 章那两份实现，所以链上跑出来的数与书里引用的数是同一个来源。`scripts/verify.sh` 的第五步就是它。
+
+**十个业务 Lab 也接成了一条业务流**（`scenario/`，约 400 行）：同一张 1,000 万元、120 天期的凭证从开票、确权、三次拆分、贴现，走到到期违约的两种追索；同一批账做事件级对账；同一批读数做碳核算；最后由第 31 章的判定器收口。
+
+```bash
+python3 -m scenario.run               # 十步，每步带断言，最后打印一页纸
+```
+
+数字不是重新算的：份额不变式调 Lab 3、贴息与追索调 Lab 4、对账调 Lab 5、MRV 调 Lab 6、判定调 Lab 7。最后那张一页纸会写明**链做不到的三件事**——证不了内容为真、证不了计量器具准、给不了法律效力。仓库结构与每层的边界见 [`CODE.md`](CODE.md)。
 
 ## 门禁检查什么
 

@@ -33,6 +33,9 @@ run "labs"            env -u PYTHONPATH python3 scripts/labs_smoke.py --quiet
 # 六个 Lab 各自独立；这一步把它们装成的那条链跑一遍（建链 → 出块 → 重放比对
 # 两个根 → 三项故意破坏）。它比 labs 慢一点，但是唯一验证「接起来还对」的地方。
 run "minichain"       env -u PYTHONPATH python3 scripts/minichain_smoke.py --quiet
+# 十个业务 Lab 各自独立；这一步把三个场景接成一条时间线（开票→拆分→贴现→违约→
+# 对账→碳核算→判定），并检查每一步的断言。它验证的是「接起来还成立」，不是「单点能跑」。
+run "scenario"        env -u PYTHONPATH python3 -m scenario.run --quiet
 
 MDBOOK="$(command -v mdbook || true)"
 if [ -z "${MDBOOK}" ]; then
