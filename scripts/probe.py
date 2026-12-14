@@ -194,10 +194,23 @@ def main() -> int:
         if p.exists():
             problems += check_tables(p.read_text(encoding="utf-8"), extra)
 
-    if "--progress" in sys.argv and PROGRESS.exists():
-        changed = write_progress(render_progress(chapters, part_of))
-        if not quiet:
-            print(f"progress page  {'rewritten' if changed else 'unchanged'}")
+    if PROGRESS.exists():
+        block = render_progress(chapters, part_of)
+        if "--progress" in sys.argv:
+            changed = write_progress(block)
+            if not quiet:
+                print(f"progress page  {'rewritten' if changed else 'unchanged'}")
+        else:
+            # 不写它的那次运行才是检查它的地方：改完章节忘了重跑 --progress，
+            # 进度页就会静默落后，而它是读者唯一会看到的那张表。
+            md = PROGRESS.read_text(encoding="utf-8")
+            start, end = md.find(BEGIN), md.find(END)
+            current = md[start:end + len(END)] if start >= 0 and end >= 0 else ""
+            if current != block:
+                problems.append(
+                    "appendix/progress.md: generated region is out of date "
+                    "(run python3 scripts/probe.py --progress)"
+                )
 
     if not quiet:
         print(f"chapters       {len(chapters)}")
